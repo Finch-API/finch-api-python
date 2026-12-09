@@ -6,6 +6,7 @@ from typing import Union, Iterable, Optional
 from datetime import date
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
+from ..._types import SequenceNotStr
 from ..._utils import PropertyInfo
 
 __all__ = [
@@ -19,6 +20,14 @@ __all__ = [
 
 
 class PaymentCreateParams(TypedDict, total=False):
+    entity_ids: SequenceNotStr[str]
+    """The entity IDs to specify which entities' data to access.
+
+    Provide exactly one entity ID per request; a maximum of one is accepted.
+    Required when the connection has more than one entity — omitting it returns a
+    `400` `invalid_request_error`. Optional for single-entity connections.
+    """
+
     end_date: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
 
     pay_statements: Iterable[PayStatement]

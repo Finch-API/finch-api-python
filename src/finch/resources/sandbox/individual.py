@@ -8,7 +8,7 @@ from typing_extensions import Literal
 import httpx
 
 from ... import _legacy_response
-from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
@@ -45,6 +45,7 @@ class Individual(SyncAPIResource):
         self,
         individual_id: str,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         dob: Optional[str] | Omit = omit,
         emails: Optional[Iterable[individual_update_params.Email]] | Omit = omit,
         encrypted_ssn: Optional[str] | Omit = omit,
@@ -82,6 +83,11 @@ class Individual(SyncAPIResource):
         Update sandbox individual
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           encrypted_ssn: Social Security Number of the individual in **encrypted** format. This field is
               only available with the `ssn` scope enabled and the
               `options: { include: ['ssn'] }` param set in the body.
@@ -143,6 +149,7 @@ class Individual(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform({"entity_ids": entity_ids}, individual_update_params.IndividualUpdateParams),
                 security={"bearer_auth": True},
             ),
             cast_to=IndividualUpdateResponse,
@@ -173,6 +180,7 @@ class AsyncIndividual(AsyncAPIResource):
         self,
         individual_id: str,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         dob: Optional[str] | Omit = omit,
         emails: Optional[Iterable[individual_update_params.Email]] | Omit = omit,
         encrypted_ssn: Optional[str] | Omit = omit,
@@ -210,6 +218,11 @@ class AsyncIndividual(AsyncAPIResource):
         Update sandbox individual
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           encrypted_ssn: Social Security Number of the individual in **encrypted** format. This field is
               only available with the `ssn` scope enabled and the
               `options: { include: ['ssn'] }` param set in the body.
@@ -271,6 +284,9 @@ class AsyncIndividual(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, individual_update_params.IndividualUpdateParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=IndividualUpdateResponse,

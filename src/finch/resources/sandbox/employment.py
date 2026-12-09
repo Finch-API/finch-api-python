@@ -8,7 +8,7 @@ from typing_extensions import Literal
 import httpx
 
 from ... import _legacy_response
-from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
@@ -46,6 +46,7 @@ class Employment(SyncAPIResource):
         self,
         individual_id: str,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         benefit_eligibility_class: Optional[str] | Omit = omit,
         class_code: Optional[str] | Omit = omit,
         custom_fields: Optional[Iterable[employment_update_params.CustomField]] | Omit = omit,
@@ -84,6 +85,11 @@ class Employment(SyncAPIResource):
         Update sandbox employment
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           benefit_eligibility_class: The employer defined benefit eligibility class that groups an employee into a
               set of eligible benefit plans, as stored by the provider. Null when not
               configured.
@@ -182,6 +188,7 @@ class Employment(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform({"entity_ids": entity_ids}, employment_update_params.EmploymentUpdateParams),
                 security={"bearer_auth": True},
             ),
             cast_to=EmploymentUpdateResponse,
@@ -212,6 +219,7 @@ class AsyncEmployment(AsyncAPIResource):
         self,
         individual_id: str,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         benefit_eligibility_class: Optional[str] | Omit = omit,
         class_code: Optional[str] | Omit = omit,
         custom_fields: Optional[Iterable[employment_update_params.CustomField]] | Omit = omit,
@@ -250,6 +258,11 @@ class AsyncEmployment(AsyncAPIResource):
         Update sandbox employment
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           benefit_eligibility_class: The employer defined benefit eligibility class that groups an employee into a
               set of eligible benefit plans, as stored by the provider. Null when not
               configured.
@@ -348,6 +361,9 @@ class AsyncEmployment(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, employment_update_params.EmploymentUpdateParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=EmploymentUpdateResponse,

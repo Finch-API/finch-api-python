@@ -5,11 +5,12 @@ from __future__ import annotations
 import httpx
 
 from ... import _legacy_response
-from ..._types import Body, Query, Headers, NotGiven, not_given
-from ..._utils import path_template
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
+from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
+from ...types.jobs import manual_retrieve_params
 from ..._base_client import make_request_options
 from ...types.jobs.manual_async_job import ManualAsyncJob
 
@@ -40,6 +41,7 @@ class Manual(SyncAPIResource):
         self,
         job_id: str,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -57,6 +59,11 @@ class Manual(SyncAPIResource):
         enrollment back until it matches the requested change.
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -74,6 +81,7 @@ class Manual(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform({"entity_ids": entity_ids}, manual_retrieve_params.ManualRetrieveParams),
                 security={"bearer_auth": True},
             ),
             cast_to=ManualAsyncJob,
@@ -104,6 +112,7 @@ class AsyncManual(AsyncAPIResource):
         self,
         job_id: str,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -121,6 +130,11 @@ class AsyncManual(AsyncAPIResource):
         enrollment back until it matches the requested change.
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -138,6 +152,9 @@ class AsyncManual(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, manual_retrieve_params.ManualRetrieveParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=ManualAsyncJob,

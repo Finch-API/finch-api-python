@@ -8,7 +8,7 @@ from datetime import date
 import httpx
 
 from ... import _legacy_response
-from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
@@ -43,6 +43,7 @@ class Payment(SyncAPIResource):
     def create(
         self,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         end_date: Union[str, date] | Omit = omit,
         pay_statements: Iterable[payment_create_params.PayStatement] | Omit = omit,
         start_date: Union[str, date] | Omit = omit,
@@ -57,6 +58,11 @@ class Payment(SyncAPIResource):
         Add a new sandbox payment
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           pay_statements: Array of pay statements to include in the payment.
 
           extra_headers: Send extra headers
@@ -82,6 +88,7 @@ class Payment(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform({"entity_ids": entity_ids}, payment_create_params.PaymentCreateParams),
                 security={"bearer_auth": True},
             ),
             cast_to=PaymentCreateResponse,
@@ -111,6 +118,7 @@ class AsyncPayment(AsyncAPIResource):
     async def create(
         self,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         end_date: Union[str, date] | Omit = omit,
         pay_statements: Iterable[payment_create_params.PayStatement] | Omit = omit,
         start_date: Union[str, date] | Omit = omit,
@@ -125,6 +133,11 @@ class AsyncPayment(AsyncAPIResource):
         Add a new sandbox payment
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           pay_statements: Array of pay statements to include in the payment.
 
           extra_headers: Send extra headers
@@ -150,6 +163,9 @@ class AsyncPayment(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, payment_create_params.PaymentCreateParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=PaymentCreateResponse,

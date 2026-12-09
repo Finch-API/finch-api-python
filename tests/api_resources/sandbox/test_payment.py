@@ -26,6 +26,7 @@ class TestPayment:
     @parametrize
     def test_method_create_with_all_params(self, client: Finch) -> None:
         payment = client.sandbox.payment.create(
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
             end_date=parse_date("2019-12-27"),
             pay_statements=[
                 {
@@ -106,6 +107,7 @@ class TestAsyncPayment:
     @parametrize
     async def test_method_create_with_all_params(self, async_client: AsyncFinch) -> None:
         payment = await async_client.sandbox.payment.create(
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
             end_date=parse_date("2019-12-27"),
             pay_statements=[
                 {

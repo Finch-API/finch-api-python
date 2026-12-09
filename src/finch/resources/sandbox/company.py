@@ -7,7 +7,7 @@ from typing import Iterable, Optional
 import httpx
 
 from ... import _legacy_response
-from ..._types import Body, Query, Headers, NotGiven, not_given
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
@@ -51,6 +51,7 @@ class Company(SyncAPIResource):
         locations: Optional[Iterable[Optional[LocationParam]]],
         primary_email: Optional[str],
         primary_phone_number: Optional[str],
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -76,6 +77,11 @@ class Company(SyncAPIResource):
 
           primary_phone_number: The phone number of the main administrator on the account. Format: E.164, with
               extension where applicable, e.g. `+NNNNNNNNNNN xExtension`
+
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
 
           extra_headers: Send extra headers
 
@@ -105,6 +111,7 @@ class Company(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform({"entity_ids": entity_ids}, company_update_params.CompanyUpdateParams),
                 security={"bearer_auth": True},
             ),
             cast_to=CompanyUpdateResponse,
@@ -142,6 +149,7 @@ class AsyncCompany(AsyncAPIResource):
         locations: Optional[Iterable[Optional[LocationParam]]],
         primary_email: Optional[str],
         primary_phone_number: Optional[str],
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -167,6 +175,11 @@ class AsyncCompany(AsyncAPIResource):
 
           primary_phone_number: The phone number of the main administrator on the account. Format: E.164, with
               extension where applicable, e.g. `+NNNNNNNNNNN xExtension`
+
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
 
           extra_headers: Send extra headers
 
@@ -196,6 +209,9 @@ class AsyncCompany(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, company_update_params.CompanyUpdateParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=CompanyUpdateResponse,
