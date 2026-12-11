@@ -1,5 +1,36 @@
 # Changelog
 
+## [2.10.0](https://github.com/Finch-API/finch-api-python/compare/v2.9.2...v2.10.0) (2026-12-11)
+
+
+### Features
+
+* **benefit-plan-admin:** accept coverage date, individual and plan filters on the list endpoints [DDR-1177] ([4ba8118](https://github.com/Finch-API/finch-api-python/commit/4ba81184c685cf72aaf2f7f84edb255dfb455899))
+* **benefits:** report pending employer approval on Paycom deduction jobs ([e5699ea](https://github.com/Finch-API/finch-api-python/commit/e5699ea33f7a9a0efd37c93a82951700f5c66508))
+* **benefits:** return 422 when no payroll codes are mapped on benefits read [DDR-1016] ([f84c5f9](https://github.com/Finch-API/finch-api-python/commit/f84c5f9f1c0485c0523cf8a6f272820798dfc967))
+* **manual_task:** expose sla_deadline on GET /jobs/manual/{job_id} [DDR-705] ([a1adbd5](https://github.com/Finch-API/finch-api-python/commit/a1adbd580480f36a303d51ec0fd56b01649390a1))
+
+
+### Bug Fixes
+
+* **connect:** only auto-pick auth methods enabled for the application - DDR-1232 ([4d2da57](https://github.com/Finch-API/finch-api-python/commit/4d2da574dbf4ff0e78b9fd995e795dcc0cea65fd))
+* **connect:** treat allow_multi_account_connections as always true ([a7e48e1](https://github.com/Finch-API/finch-api-python/commit/a7e48e1a21e7a730122e82a7e4b4c9c7439f63f2))
+
+
+### Chores
+
+* **codeowners:** DEVOPS-390 Transfer SDK ownership to Data Delivery ([#3](https://github.com/Finch-API/finch-api-python/issues/3)) ([6f6f8cf](https://github.com/Finch-API/finch-api-python/commit/6f6f8cfb4056617486a134df263a43d69a944d40))
+* **codeowners:** DEVOPS-390 Transfer SDK ownership to Data Delivery ([#728](https://github.com/Finch-API/finch-api-python/issues/728)) ([5938d8a](https://github.com/Finch-API/finch-api-python/commit/5938d8a024f74fbbf802d3ad85db38a500d58aaf))
+* **codeowners:** transfer ownership to data delivery ([5938d8a](https://github.com/Finch-API/finch-api-python/commit/5938d8a024f74fbbf802d3ad85db38a500d58aaf))
+* **codeowners:** transfer ownership to data delivery ([6f6f8cf](https://github.com/Finch-API/finch-api-python/commit/6f6f8cfb4056617486a134df263a43d69a944d40))
+
+
+### Documentation
+
+* **ben-admin:** publish dependent coverage start_date, end_date and status [DDR-1297] ([cf63cce](https://github.com/Finch-API/finch-api-python/commit/cf63cce80df5e536244a4f133153e89091064555))
+* pending employer approval on the manual job ([5905340](https://github.com/Finch-API/finch-api-python/commit/5905340de61b8601ee9ce97c08f5b298fd9d4f09))
+* **spec:** document entity_ids on job-status, forward and sandbox endpoints [DDR-1244] ([cdc24f4](https://github.com/Finch-API/finch-api-python/commit/cdc24f424fbdfe19062fa3d845b080e2650977bb))
+
 ## [2.9.2](https://github.com/Finch-API/finch-api-python/compare/v2.9.1...v2.9.2) (2026-10-30)
 
 
