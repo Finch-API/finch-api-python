@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import Dict, Optional
 from typing_extensions import Required, TypedDict
 
+from .._types import SequenceNotStr
+
 __all__ = ["RequestForwardingForwardParams"]
 
 
@@ -20,6 +22,14 @@ class RequestForwardingForwardParams(TypedDict, total=False):
 
     This value must begin with a forward-slash ( / ) and may only contain
     alphanumeric characters, hyphens, and underscores.
+    """
+
+    entity_ids: SequenceNotStr[str]
+    """The entity IDs to specify which entities' data to access.
+
+    Provide exactly one entity ID per request; a maximum of one is accepted.
+    Required when the connection has more than one entity — omitting it returns a
+    `400` `invalid_request_error`. Optional for single-entity connections.
     """
 
     data: Optional[str]

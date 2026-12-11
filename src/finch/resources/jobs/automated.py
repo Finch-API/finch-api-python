@@ -7,12 +7,12 @@ from typing_extensions import Literal, overload
 import httpx
 
 from ... import _legacy_response
-from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, required_args, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
-from ...types.jobs import automated_list_params, automated_create_params
+from ...types.jobs import automated_list_params, automated_create_params, automated_retrieve_params
 from ..._base_client import make_request_options
 from ...types.jobs.automated_async_job import AutomatedAsyncJob
 from ...types.jobs.automated_list_response import AutomatedListResponse
@@ -46,6 +46,7 @@ class Automated(SyncAPIResource):
         self,
         *,
         type: Literal["data_sync_all"],
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -71,6 +72,11 @@ class Automated(SyncAPIResource):
 
         Args:
           type: The type of job to start.
+
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
 
           extra_headers: Send extra headers
 
@@ -88,6 +94,7 @@ class Automated(SyncAPIResource):
         *,
         params: automated_create_params.W4FormEmployeeSyncParams,
         type: Literal["w4_form_employee_sync"],
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -114,6 +121,11 @@ class Automated(SyncAPIResource):
         Args:
           type: The type of job to start.
 
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -129,6 +141,7 @@ class Automated(SyncAPIResource):
         self,
         *,
         type: Literal["data_sync_all"] | Literal["w4_form_employee_sync"],
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         params: automated_create_params.W4FormEmployeeSyncParams | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -151,6 +164,7 @@ class Automated(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform({"entity_ids": entity_ids}, automated_create_params.AutomatedCreateParams),
                 security={"bearer_auth": True},
             ),
             cast_to=AutomatedCreateResponse,
@@ -160,6 +174,7 @@ class Automated(SyncAPIResource):
         self,
         job_id: str,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -171,6 +186,11 @@ class Automated(SyncAPIResource):
         Get an automated job by `job_id`.
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -188,6 +208,7 @@ class Automated(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform({"entity_ids": entity_ids}, automated_retrieve_params.AutomatedRetrieveParams),
                 security={"bearer_auth": True},
             ),
             cast_to=AutomatedAsyncJob,
@@ -196,6 +217,7 @@ class Automated(SyncAPIResource):
     def list(
         self,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         limit: int | Omit = omit,
         offset: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -212,6 +234,11 @@ class Automated(SyncAPIResource):
         as data syncs, only the next scheduled job is shown.
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           limit: Number of items to return
 
           offset: Index to start from (defaults to 0)
@@ -233,6 +260,7 @@ class Automated(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "entity_ids": entity_ids,
                         "limit": limit,
                         "offset": offset,
                     },
@@ -269,6 +297,7 @@ class AsyncAutomated(AsyncAPIResource):
         self,
         *,
         type: Literal["data_sync_all"],
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -294,6 +323,11 @@ class AsyncAutomated(AsyncAPIResource):
 
         Args:
           type: The type of job to start.
+
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
 
           extra_headers: Send extra headers
 
@@ -311,6 +345,7 @@ class AsyncAutomated(AsyncAPIResource):
         *,
         params: automated_create_params.W4FormEmployeeSyncParams,
         type: Literal["w4_form_employee_sync"],
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -337,6 +372,11 @@ class AsyncAutomated(AsyncAPIResource):
         Args:
           type: The type of job to start.
 
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -352,6 +392,7 @@ class AsyncAutomated(AsyncAPIResource):
         self,
         *,
         type: Literal["data_sync_all"] | Literal["w4_form_employee_sync"],
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         params: automated_create_params.W4FormEmployeeSyncParams | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -374,6 +415,9 @@ class AsyncAutomated(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, automated_create_params.AutomatedCreateParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=AutomatedCreateResponse,
@@ -383,6 +427,7 @@ class AsyncAutomated(AsyncAPIResource):
         self,
         job_id: str,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -394,6 +439,11 @@ class AsyncAutomated(AsyncAPIResource):
         Get an automated job by `job_id`.
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -411,6 +461,9 @@ class AsyncAutomated(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, automated_retrieve_params.AutomatedRetrieveParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=AutomatedAsyncJob,
@@ -419,6 +472,7 @@ class AsyncAutomated(AsyncAPIResource):
     async def list(
         self,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         limit: int | Omit = omit,
         offset: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -435,6 +489,11 @@ class AsyncAutomated(AsyncAPIResource):
         as data syncs, only the next scheduled job is shown.
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           limit: Number of items to return
 
           offset: Index to start from (defaults to 0)
@@ -456,6 +515,7 @@ class AsyncAutomated(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "entity_ids": entity_ids,
                         "limit": limit,
                         "offset": offset,
                     },

@@ -25,6 +25,14 @@ class TestJobs:
         assert_matches_type(JobCreateResponse, job, path=["response"])
 
     @parametrize
+    def test_method_create_with_all_params(self, client: Finch) -> None:
+        job = client.sandbox.jobs.create(
+            type="data_sync_all",
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
+        )
+        assert_matches_type(JobCreateResponse, job, path=["response"])
+
+    @parametrize
     def test_raw_response_create(self, client: Finch) -> None:
         response = client.sandbox.jobs.with_raw_response.create(
             type="data_sync_all",
@@ -58,6 +66,14 @@ class TestAsyncJobs:
     async def test_method_create(self, async_client: AsyncFinch) -> None:
         job = await async_client.sandbox.jobs.create(
             type="data_sync_all",
+        )
+        assert_matches_type(JobCreateResponse, job, path=["response"])
+
+    @parametrize
+    async def test_method_create_with_all_params(self, async_client: AsyncFinch) -> None:
+        job = await async_client.sandbox.jobs.create(
+            type="data_sync_all",
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
         )
         assert_matches_type(JobCreateResponse, job, path=["response"])
 

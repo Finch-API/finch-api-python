@@ -26,6 +26,7 @@ class TestDirectory:
     @parametrize
     def test_method_create_with_all_params(self, client: Finch) -> None:
         directory = client.sandbox.directory.create(
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
             body=[
                 {
                     "benefit_eligibility_class": "benefit_eligibility_class",
@@ -149,6 +150,7 @@ class TestAsyncDirectory:
     @parametrize
     async def test_method_create_with_all_params(self, async_client: AsyncFinch) -> None:
         directory = await async_client.sandbox.directory.create(
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
             body=[
                 {
                     "benefit_eligibility_class": "benefit_eligibility_class",

@@ -78,6 +78,7 @@ class TestCompany:
             ],
             primary_email="dev@stainless.com",
             primary_phone_number="primary_phone_number",
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
         )
         assert_matches_type(CompanyUpdateResponse, company, path=["response"])
 
@@ -204,6 +205,7 @@ class TestAsyncCompany:
             ],
             primary_email="dev@stainless.com",
             primary_phone_number="primary_phone_number",
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
         )
         assert_matches_type(CompanyUpdateResponse, company, path=["response"])
 

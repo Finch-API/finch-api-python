@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Iterable, Optional
 from typing_extensions import Literal, Required, TypedDict
 
+from ..._types import SequenceNotStr
 from ..location_param import LocationParam
 
 __all__ = ["CompanyUpdateParams", "Account", "Department", "DepartmentParent", "Entity"]
@@ -35,6 +36,14 @@ class CompanyUpdateParams(TypedDict, total=False):
     """The phone number of the main administrator on the account.
 
     Format: E.164, with extension where applicable, e.g. `+NNNNNNNNNNN xExtension`
+    """
+
+    entity_ids: SequenceNotStr[str]
+    """The entity IDs to specify which entities' data to access.
+
+    Provide exactly one entity ID per request; a maximum of one is accepted.
+    Required when the connection has more than one entity — omitting it returns a
+    `400` `invalid_request_error`. Optional for single-entity connections.
     """
 
 

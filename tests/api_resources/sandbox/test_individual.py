@@ -28,6 +28,7 @@ class TestIndividual:
     def test_method_update_with_all_params(self, client: Finch) -> None:
         individual = client.sandbox.individual.update(
             individual_id="individual_id",
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
             dob="dob",
             emails=[
                 {
@@ -111,6 +112,7 @@ class TestAsyncIndividual:
     async def test_method_update_with_all_params(self, async_client: AsyncFinch) -> None:
         individual = await async_client.sandbox.individual.update(
             individual_id="individual_id",
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
             dob="dob",
             emails=[
                 {

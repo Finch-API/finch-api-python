@@ -96,6 +96,7 @@ class Accounts(SyncAPIResource):
     def update(
         self,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         connection_status: ConnectionStatusType | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -110,6 +111,11 @@ class Accounts(SyncAPIResource):
         how the Finch API responds.
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -126,6 +132,7 @@ class Accounts(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform({"entity_ids": entity_ids}, account_update_params.AccountUpdateParams),
                 security={"bearer_auth": True},
             ),
             cast_to=AccountUpdateResponse,
@@ -207,6 +214,7 @@ class AsyncAccounts(AsyncAPIResource):
     async def update(
         self,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         connection_status: ConnectionStatusType | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -221,6 +229,11 @@ class AsyncAccounts(AsyncAPIResource):
         how the Finch API responds.
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -239,6 +252,9 @@ class AsyncAccounts(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, account_update_params.AccountUpdateParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=AccountUpdateResponse,

@@ -7,13 +7,13 @@ from typing_extensions import Literal
 import httpx
 
 from .... import _legacy_response
-from ...._types import Body, Query, Headers, NotGiven, not_given
+from ...._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ...._utils import maybe_transform, async_maybe_transform
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
 from ...._response import to_streamed_response_wrapper, async_to_streamed_response_wrapper
 from ...._base_client import make_request_options
-from ....types.sandbox.jobs import configuration_update_params
+from ....types.sandbox.jobs import configuration_update_params, configuration_retrieve_params
 from ....types.sandbox.jobs.sandbox_job_configuration import SandboxJobConfiguration
 from ....types.sandbox.jobs.configuration_retrieve_response import ConfigurationRetrieveResponse
 
@@ -43,6 +43,7 @@ class Configuration(SyncAPIResource):
     def retrieve(
         self,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -50,7 +51,23 @@ class Configuration(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConfigurationRetrieveResponse:
-        """Get configurations for sandbox jobs"""
+        """
+        Get configurations for sandbox jobs
+
+        Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
         return self._get(
             "/sandbox/jobs/configuration",
             options=make_request_options(
@@ -58,6 +75,9 @@ class Configuration(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform(
+                    {"entity_ids": entity_ids}, configuration_retrieve_params.ConfigurationRetrieveParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=ConfigurationRetrieveResponse,
@@ -68,6 +88,7 @@ class Configuration(SyncAPIResource):
         *,
         completion_status: Literal["complete", "reauth_error", "permissions_error", "error"],
         type: Literal["data_sync_all"],
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -79,6 +100,11 @@ class Configuration(SyncAPIResource):
         Update configurations for sandbox jobs
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -101,6 +127,9 @@ class Configuration(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform(
+                    {"entity_ids": entity_ids}, configuration_update_params.ConfigurationUpdateParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=SandboxJobConfiguration,
@@ -130,6 +159,7 @@ class AsyncConfiguration(AsyncAPIResource):
     async def retrieve(
         self,
         *,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -137,7 +167,23 @@ class AsyncConfiguration(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConfigurationRetrieveResponse:
-        """Get configurations for sandbox jobs"""
+        """
+        Get configurations for sandbox jobs
+
+        Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
         return await self._get(
             "/sandbox/jobs/configuration",
             options=make_request_options(
@@ -145,6 +191,9 @@ class AsyncConfiguration(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, configuration_retrieve_params.ConfigurationRetrieveParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=ConfigurationRetrieveResponse,
@@ -155,6 +204,7 @@ class AsyncConfiguration(AsyncAPIResource):
         *,
         completion_status: Literal["complete", "reauth_error", "permissions_error", "error"],
         type: Literal["data_sync_all"],
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -166,6 +216,11 @@ class AsyncConfiguration(AsyncAPIResource):
         Update configurations for sandbox jobs
 
         Args:
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -188,6 +243,9 @@ class AsyncConfiguration(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, configuration_update_params.ConfigurationUpdateParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=SandboxJobConfiguration,

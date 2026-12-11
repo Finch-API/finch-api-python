@@ -9,7 +9,10 @@ import pytest
 
 from finch import Finch, AsyncFinch
 from tests.utils import assert_matches_type
-from finch.types.sandbox.jobs import SandboxJobConfiguration, ConfigurationRetrieveResponse
+from finch.types.sandbox.jobs import (
+    SandboxJobConfiguration,
+    ConfigurationRetrieveResponse,
+)
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -20,6 +23,13 @@ class TestConfiguration:
     @parametrize
     def test_method_retrieve(self, client: Finch) -> None:
         configuration = client.sandbox.jobs.configuration.retrieve()
+        assert_matches_type(ConfigurationRetrieveResponse, configuration, path=["response"])
+
+    @parametrize
+    def test_method_retrieve_with_all_params(self, client: Finch) -> None:
+        configuration = client.sandbox.jobs.configuration.retrieve(
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
+        )
         assert_matches_type(ConfigurationRetrieveResponse, configuration, path=["response"])
 
     @parametrize
@@ -47,6 +57,15 @@ class TestConfiguration:
         configuration = client.sandbox.jobs.configuration.update(
             completion_status="complete",
             type="data_sync_all",
+        )
+        assert_matches_type(SandboxJobConfiguration, configuration, path=["response"])
+
+    @parametrize
+    def test_method_update_with_all_params(self, client: Finch) -> None:
+        configuration = client.sandbox.jobs.configuration.update(
+            completion_status="complete",
+            type="data_sync_all",
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
         )
         assert_matches_type(SandboxJobConfiguration, configuration, path=["response"])
 
@@ -88,6 +107,13 @@ class TestAsyncConfiguration:
         assert_matches_type(ConfigurationRetrieveResponse, configuration, path=["response"])
 
     @parametrize
+    async def test_method_retrieve_with_all_params(self, async_client: AsyncFinch) -> None:
+        configuration = await async_client.sandbox.jobs.configuration.retrieve(
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
+        )
+        assert_matches_type(ConfigurationRetrieveResponse, configuration, path=["response"])
+
+    @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncFinch) -> None:
         response = await async_client.sandbox.jobs.configuration.with_raw_response.retrieve()
 
@@ -112,6 +138,15 @@ class TestAsyncConfiguration:
         configuration = await async_client.sandbox.jobs.configuration.update(
             completion_status="complete",
             type="data_sync_all",
+        )
+        assert_matches_type(SandboxJobConfiguration, configuration, path=["response"])
+
+    @parametrize
+    async def test_method_update_with_all_params(self, async_client: AsyncFinch) -> None:
+        configuration = await async_client.sandbox.jobs.configuration.update(
+            completion_status="complete",
+            type="data_sync_all",
+            entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
         )
         assert_matches_type(SandboxJobConfiguration, configuration, path=["response"])
 

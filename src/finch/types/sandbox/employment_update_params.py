@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Union, Iterable, Optional
 from typing_extensions import Literal, TypedDict
 
+from ..._types import SequenceNotStr
 from ..income_param import IncomeParam
 from ..location_param import LocationParam
 
@@ -12,6 +13,14 @@ __all__ = ["EmploymentUpdateParams", "CustomField", "Department", "Employment", 
 
 
 class EmploymentUpdateParams(TypedDict, total=False):
+    entity_ids: SequenceNotStr[str]
+    """The entity IDs to specify which entities' data to access.
+
+    Provide exactly one entity ID per request; a maximum of one is accepted.
+    Required when the connection has more than one entity — omitting it returns a
+    `400` `invalid_request_error`. Optional for single-entity connections.
+    """
+
     benefit_eligibility_class: Optional[str]
     """
     The employer defined benefit eligibility class that groups an employee into a

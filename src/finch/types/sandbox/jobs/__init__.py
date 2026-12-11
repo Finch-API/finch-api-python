@@ -4,4 +4,5 @@ from __future__ import annotations
 
 from .sandbox_job_configuration import SandboxJobConfiguration as SandboxJobConfiguration
 from .configuration_update_params import ConfigurationUpdateParams as ConfigurationUpdateParams
+from .configuration_retrieve_params import ConfigurationRetrieveParams as ConfigurationRetrieveParams
 from .configuration_retrieve_response import ConfigurationRetrieveResponse as ConfigurationRetrieveResponse

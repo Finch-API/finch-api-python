@@ -8,7 +8,7 @@ import httpx
 
 from .. import _legacy_response
 from ..types import request_forwarding_forward_params
-from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from .._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from .._utils import maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
@@ -44,6 +44,7 @@ class RequestForwarding(SyncAPIResource):
         *,
         method: str,
         route: str,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         data: Optional[str] | Omit = omit,
         params: Optional[Dict[str, Optional[object]]] | Omit = omit,
         request_headers: Optional[Dict[str, Optional[object]]] | Omit = omit,
@@ -68,6 +69,11 @@ class RequestForwarding(SyncAPIResource):
           route: The URL route path for the forwarded request. This value must begin with a
               forward-slash ( / ) and may only contain alphanumeric characters, hyphens, and
               underscores.
+
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
 
           data: The body for the forwarded request. This value must be specified as either a
               string or a valid JSON object.
@@ -104,6 +110,9 @@ class RequestForwarding(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform(
+                    {"entity_ids": entity_ids}, request_forwarding_forward_params.RequestForwardingForwardParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=RequestForwardingForwardResponse,
@@ -135,6 +144,7 @@ class AsyncRequestForwarding(AsyncAPIResource):
         *,
         method: str,
         route: str,
+        entity_ids: SequenceNotStr[str] | Omit = omit,
         data: Optional[str] | Omit = omit,
         params: Optional[Dict[str, Optional[object]]] | Omit = omit,
         request_headers: Optional[Dict[str, Optional[object]]] | Omit = omit,
@@ -159,6 +169,11 @@ class AsyncRequestForwarding(AsyncAPIResource):
           route: The URL route path for the forwarded request. This value must begin with a
               forward-slash ( / ) and may only contain alphanumeric characters, hyphens, and
               underscores.
+
+          entity_ids: The entity IDs to specify which entities' data to access. Provide exactly one
+              entity ID per request; a maximum of one is accepted. Required when the
+              connection has more than one entity — omitting it returns a `400`
+              `invalid_request_error`. Optional for single-entity connections.
 
           data: The body for the forwarded request. This value must be specified as either a
               string or a valid JSON object.
@@ -195,6 +210,9 @@ class AsyncRequestForwarding(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {"entity_ids": entity_ids}, request_forwarding_forward_params.RequestForwardingForwardParams
+                ),
                 security={"bearer_auth": True},
             ),
             cast_to=RequestForwardingForwardResponse,
