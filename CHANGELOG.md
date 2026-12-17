@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.0](https://github.com/Finch-API/finch-api-python/compare/v2.10.0...v2.11.0) (2026-12-17)
+
+
+### Features
+
+* **benefits:** don't reuse an unenroll task when the stop date changes - DDR-1360 ([6ad7616](https://github.com/Finch-API/finch-api-python/commit/6ad76166e378b29bd915c46010a61094a8a95e78))
+
 ## [2.10.0](https://github.com/Finch-API/finch-api-python/compare/v2.9.2...v2.10.0) (2026-12-11)
 
 
