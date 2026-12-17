@@ -209,6 +209,7 @@ class Individuals(SyncAPIResource):
         *,
         entity_ids: SequenceNotStr[str] | Omit = omit,
         individual_ids: SequenceNotStr[str] | Omit = omit,
+        individuals: Iterable[individual_unenroll_many_params.Individual] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -225,7 +226,10 @@ class Individuals(SyncAPIResource):
               connection has more than one entity — omitting it returns a `400`
               `invalid_request_error`. Optional for single-entity connections.
 
-          individual_ids: Array of individual_ids to unenroll.
+          individual_ids: Array of individual_ids to unenroll. Each unenroll takes effect right away.
+
+          individuals: Array of individuals to unenroll, each with an optional effective date. Sending
+              the same `individual_id` twice with different dates returns 400.
 
           extra_headers: Send extra headers
 
@@ -240,7 +244,11 @@ class Individuals(SyncAPIResource):
         return self._delete(
             path_template("/employer/benefits/{benefit_id}/individuals", benefit_id=benefit_id),
             body=maybe_transform(
-                {"individual_ids": individual_ids}, individual_unenroll_many_params.IndividualUnenrollManyParams
+                {
+                    "individual_ids": individual_ids,
+                    "individuals": individuals,
+                },
+                individual_unenroll_many_params.IndividualUnenrollManyParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -437,6 +445,7 @@ class AsyncIndividuals(AsyncAPIResource):
         *,
         entity_ids: SequenceNotStr[str] | Omit = omit,
         individual_ids: SequenceNotStr[str] | Omit = omit,
+        individuals: Iterable[individual_unenroll_many_params.Individual] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -453,7 +462,10 @@ class AsyncIndividuals(AsyncAPIResource):
               connection has more than one entity — omitting it returns a `400`
               `invalid_request_error`. Optional for single-entity connections.
 
-          individual_ids: Array of individual_ids to unenroll.
+          individual_ids: Array of individual_ids to unenroll. Each unenroll takes effect right away.
+
+          individuals: Array of individuals to unenroll, each with an optional effective date. Sending
+              the same `individual_id` twice with different dates returns 400.
 
           extra_headers: Send extra headers
 
@@ -468,7 +480,11 @@ class AsyncIndividuals(AsyncAPIResource):
         return await self._delete(
             path_template("/employer/benefits/{benefit_id}/individuals", benefit_id=benefit_id),
             body=await async_maybe_transform(
-                {"individual_ids": individual_ids}, individual_unenroll_many_params.IndividualUnenrollManyParams
+                {
+                    "individual_ids": individual_ids,
+                    "individuals": individuals,
+                },
+                individual_unenroll_many_params.IndividualUnenrollManyParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers,
