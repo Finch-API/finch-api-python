@@ -88,7 +88,7 @@ class Introspection(BaseModel):
     provider_id: str
     """The ID of the provider associated with the `access_token`."""
 
-    provider_version: Optional[str] = None
+    provider_version: Optional[Literal["next_gen", "current_gen"]] = None
     """
     The version of the provider associated with the `access_token`, when the
     provider has more than one. For `adp_workforce_now`: `next_gen` (ADP Workforce
