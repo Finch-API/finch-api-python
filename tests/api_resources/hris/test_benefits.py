@@ -34,13 +34,14 @@ class TestBenefits:
         benefit = client.hris.benefits.create(
             entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
             company_contribution={
+                "type": "match",
+                "amount": 1,
                 "tiers": [
                     {
                         "match": 1,
                         "threshold": 1,
                     }
                 ],
-                "type": "match",
             },
             description="description",
             frequency="every_paycheck",
@@ -276,13 +277,14 @@ class TestAsyncBenefits:
         benefit = await async_client.hris.benefits.create(
             entity_ids=["550e8400-e29b-41d4-a716-446655440000"],
             company_contribution={
+                "type": "match",
+                "amount": 1,
                 "tiers": [
                     {
                         "match": 1,
                         "threshold": 1,
                     }
                 ],
-                "type": "match",
             },
             description="description",
             frequency="every_paycheck",
