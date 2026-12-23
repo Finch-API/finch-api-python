@@ -47,6 +47,18 @@ class CompanyContributionTier(TypedDict, total=False):
 class CompanyContribution(TypedDict, total=False):
     """The company match for this benefit."""
 
-    tiers: Required[Iterable[CompanyContributionTier]]
+    type: Required[Literal["match", "percent"]]
+    """Company match type.
 
-    type: Required[Literal["match"]]
+    Supported values: "match" (a formula with tiers) or "percent" (a flat percent of
+    pay).
+    """
+
+    amount: int
+    """Percent of pay in basis points, where 100 = 1%.
+
+    Required when type=percent. Not used for type=match.
+    """
+
+    tiers: Iterable[CompanyContributionTier]
+    """Required when type=match. Not used for type=percent."""
