@@ -226,7 +226,9 @@ class Individuals(SyncAPIResource):
               connection has more than one entity — omitting it returns a `400`
               `invalid_request_error`. Optional for single-entity connections.
 
-          individual_ids: Array of individual_ids to unenroll. Each unenroll takes effect right away.
+          individual_ids: Array of individual_ids to unenroll, without an effective date: each one is
+              processed as soon as Finch receives it. To set an effective date, send
+              `individuals` instead.
 
           individuals: Array of individuals to unenroll, each with an optional effective date. Sending
               the same `individual_id` twice with different dates returns 400.
@@ -462,7 +464,9 @@ class AsyncIndividuals(AsyncAPIResource):
               connection has more than one entity — omitting it returns a `400`
               `invalid_request_error`. Optional for single-entity connections.
 
-          individual_ids: Array of individual_ids to unenroll. Each unenroll takes effect right away.
+          individual_ids: Array of individual_ids to unenroll, without an effective date: each one is
+              processed as soon as Finch receives it. To set an effective date, send
+              `individuals` instead.
 
           individuals: Array of individuals to unenroll, each with an optional effective date. Sending
               the same `individual_id` twice with different dates returns 400.
