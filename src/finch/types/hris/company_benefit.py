@@ -19,9 +19,21 @@ class CompanyContributionTier(BaseModel):
 class CompanyContribution(BaseModel):
     """The company match for this benefit."""
 
-    tiers: List[CompanyContributionTier]
+    type: Literal["match", "percent"]
+    """Company match type.
 
-    type: Literal["match"]
+    Supported values: "match" (a formula with tiers) or "percent" (a flat percent of
+    pay).
+    """
+
+    amount: Optional[int] = None
+    """Percent of pay in basis points, where 100 = 1%.
+
+    Required when type=percent. Not used for type=match.
+    """
+
+    tiers: Optional[List[CompanyContributionTier]] = None
+    """Required when type=match. Not used for type=percent."""
 
 
 class CompanyBenefit(BaseModel):
